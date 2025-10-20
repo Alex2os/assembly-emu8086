@@ -18,7 +18,7 @@ org 100h
                   ; to zero. if it's zero, then we end the printing.
         ; if then we get that al == 0, then the ZF flag will get activated. this will mean that its value will be 1. here comes the second part:
         
-        je stop_program
+        je stop_program ; the je is a comparison with the ZF flag. if ZF is equal to zero, then this will not activate. but if the flag is set to 1, then this will activate. this will happen when we have reached the end of our string.
         
         mov ah, 0eh ; the 0eh function means that we will print a character in teletype mode. we print a character and move the cursor forward (to print more characters)
                     ; this function is very useful when printing individual characters.
